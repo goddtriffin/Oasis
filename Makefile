@@ -1,3 +1,8 @@
+ifndef ADMIT
+ADMIT := $(shell command -v admit >/dev/null 2>&1 && echo admit)
+endif
+export ADMIT
+
 $(VERBOSE).SILENT:
 .DEFAULT_GOAL := help
 
@@ -41,7 +46,7 @@ upgrade_deps: ## upgrades dependencies
 
 .PHONY: docker_build
 docker_build: ## builds Docker container
-	docker build \
+	$(ADMIT) docker build \
 		--platform linux/amd64 \
 		--tag goddtriffin/oasis:latest \
 		--file ./Dockerfile \
